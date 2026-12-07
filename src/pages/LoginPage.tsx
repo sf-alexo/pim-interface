@@ -4,6 +4,7 @@ import { login } from '../lib/authApi';
 export function LoginPage({ onLogin, notice }: { onLogin: (user: string) => void; notice?: string | null }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -44,16 +45,33 @@ export function LoginPage({ onLogin, notice }: { onLogin: (user: string) => void
             onChange={(e) => setUsername(e.target.value)}
           />
         </label>
-        <label className="block text-sm">
-          Пароль
-          <input
-            type="password"
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-500"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </label>
+        <div className="text-sm">
+          <label htmlFor="login-password" className="block">
+            Пароль
+          </label>
+          <div className="relative mt-1">
+            <input
+              id="login-password"
+              type={showPassword ? 'text' : 'password'}
+              className="w-full rounded border border-slate-300 py-2.5 pl-3 pr-20 outline-none focus:border-blue-500"
+              autoComplete="current-password"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
+              aria-pressed={showPassword}
+              className="absolute inset-y-0 right-0 rounded-r px-3 text-sm text-slate-600 hover:text-slate-900"
+            >
+              {showPassword ? 'Скрыть' : 'Показать'}
+            </button>
+          </div>
+        </div>
         {error && (
           <div role="alert" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
